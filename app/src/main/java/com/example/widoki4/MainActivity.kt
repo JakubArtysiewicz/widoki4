@@ -2,6 +2,7 @@ package com.example.widoki4
 
 import android.os.Bundle
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.Toast
@@ -21,6 +22,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         val mainImageView = findViewById<ImageView>(R.id.mainImageView);
+        val przezroczystoscSeekBar = findViewById<SeekBar>(R.id.seekBar);
         fun changeImage(img: Int, name: String){
             mainImageView.setImageResource(img)
             Toast.makeText(this,name, Toast.LENGTH_SHORT).show()
@@ -34,7 +36,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.buttonStrzykawka).setOnClickListener {
             changeImage(R.drawable.ikona_strzykawka,"strzykawka")
         }
-        findViewById<SeekBar>(R.id.seekBar).setOnSeekBarChangeListener(
+        przezroczystoscSeekBar.setOnSeekBarChangeListener(
             object: SeekBar.OnSeekBarChangeListener{
                 override fun onProgressChanged(
                     p0: SeekBar?,
@@ -50,6 +52,12 @@ class MainActivity : AppCompatActivity() {
                 override fun onStopTrackingTouch(p0: SeekBar?) {
                 }
             })
+        findViewById<CheckBox>(R.id.ghostCheck).setOnCheckedChangeListener { button, bool ->
+            if (bool){
+                przezroczystoscSeekBar.progress = 40;
+            }
+            przezroczystoscSeekBar.isEnabled = !bool;
+        }
 
         findViewById<Button>(R.id.buttonLosuj).setOnClickListener {
             val lista = listOf(
