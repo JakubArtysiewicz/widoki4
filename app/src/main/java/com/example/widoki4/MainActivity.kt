@@ -27,15 +27,35 @@ class MainActivity : AppCompatActivity() {
             mainImageView.setImageResource(img)
             Toast.makeText(this,name, Toast.LENGTH_SHORT).show()
         }
-        findViewById<Button>(R.id.buttonPies).setOnClickListener {
-            changeImage(R.drawable.ikona_pies,"pies")
+        val lista = listOf(
+            Pair(R.drawable.ikona_trollface,"Trollface"),
+            Pair(R.drawable.ikona_kot,"Kot"),
+            Pair(R.drawable.ikona_pies,"Pies"),
+            Pair(R.drawable.ikona_strzykawka,"Strzykawka")
+        )
+        val buttons = mapOf(
+            R.id.buttonTroll to lista[0],
+            R.id.buttonKot to lista[1],
+            R.id.buttonPies to lista[2],
+            R.id.buttonStrzykawka to lista[3]
+        )
+        buttons.forEach { (buttonId, item) ->
+            findViewById<Button>(buttonId).setOnClickListener {
+                changeImage(item.first, item.second)
+            }
         }
-        findViewById<Button>(R.id.buttonKot).setOnClickListener {
-            changeImage(R.drawable.ikona_kot,"kot")
-        }
-        findViewById<Button>(R.id.buttonStrzykawka).setOnClickListener {
-            changeImage(R.drawable.ikona_strzykawka,"strzykawka")
-        }
+//        findViewById<Button>(R.id.buttonTroll).setOnClickListener {
+//            changeImage(R.drawable.ikona_trollface,"Trollface")
+//        }
+//        findViewById<Button>(R.id.buttonPies).setOnClickListener {
+//            changeImage(R.drawable.ikona_pies,"Pies")
+//        }
+//        findViewById<Button>(R.id.buttonKot).setOnClickListener {
+//            changeImage(R.drawable.ikona_kot,"Kot")
+//        }
+//        findViewById<Button>(R.id.buttonStrzykawka).setOnClickListener {
+//            changeImage(R.drawable.ikona_strzykawka,"Strzykawka")
+//        }
         przezroczystoscSeekBar.setOnSeekBarChangeListener(
             object: SeekBar.OnSeekBarChangeListener{
                 override fun onProgressChanged(
@@ -60,11 +80,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.buttonLosuj).setOnClickListener {
-            val lista = listOf(
-                Pair(R.drawable.ikona_kot,"Kot"),
-                Pair(R.drawable.ikona_pies,"Pies"),
-                Pair(R.drawable.ikona_strzykawka,"Strzykawka")
-            )
             val random = lista.random()
             changeImage(random.first,random.second)
         }
