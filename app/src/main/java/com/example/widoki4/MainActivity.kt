@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.SeekBar
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -20,14 +21,18 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         val mainImageView = findViewById<ImageView>(R.id.mainImageView);
+        fun changeImage(img: Int, name: String){
+            mainImageView.setImageResource(img)
+            Toast.makeText(this,name, Toast.LENGTH_SHORT).show()
+        }
         findViewById<Button>(R.id.buttonPies).setOnClickListener {
-            mainImageView.setImageResource(R.drawable.ikona_pies)
+            changeImage(R.drawable.ikona_pies,"pies")
         }
         findViewById<Button>(R.id.buttonKot).setOnClickListener {
-            mainImageView.setImageResource(R.drawable.ikona_kot)
+            changeImage(R.drawable.ikona_kot,"kot")
         }
         findViewById<Button>(R.id.buttonStrzykawka).setOnClickListener {
-            mainImageView.setImageResource(R.drawable.ikona_strzykawka)
+            changeImage(R.drawable.ikona_strzykawka,"strzykawka")
         }
         findViewById<SeekBar>(R.id.seekBar).setOnSeekBarChangeListener(
             object: SeekBar.OnSeekBarChangeListener{
@@ -44,7 +49,16 @@ class MainActivity : AppCompatActivity() {
 
                 override fun onStopTrackingTouch(p0: SeekBar?) {
                 }
-
             })
+
+        findViewById<Button>(R.id.buttonLosuj).setOnClickListener {
+            val lista = listOf(
+                Pair(R.drawable.ikona_kot,"Kot"),
+                Pair(R.drawable.ikona_pies,"Pies"),
+                Pair(R.drawable.ikona_strzykawka,"Strzykawka")
+            )
+            val random = lista.random()
+            changeImage(random.first,random.second)
+        }
     }
 }
